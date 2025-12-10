@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Climate Change Quiz</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f5f5f5; color: #333; line-height: 1.6; }
+header { background: linear-gradient(90deg, #4a4a4a, #6da06d); color: white; text-align: center; padding: 1rem 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+header h1 { font-size: 2rem; letter-spacing: 1px; }
+nav ul { display: flex; justify-content: center; list-style: none; margin-top: 0.5rem; flex-wrap: wrap; }
+nav ul li { margin: 0 1rem; }
+nav ul li a { color: white; text-decoration: none; font-weight: 600; padding: 0.4rem 0.8rem; border-radius: 5px; transition: background-color 0.3s ease; }
+nav ul li a:hover { background-color: #27ae60; }
+.quiz-container { max-width: 900px; margin: 2.5rem auto; background: #e8e8e8; padding: 2rem; border-radius: 15px; box-shadow: 0 8px 25px rgba(0,0,0,0.2); position: relative; }
+.slide { display: none; flex-wrap: wrap; align-items: center; gap: 1rem; transition: all 0.3s ease; }
+.slide.active { display: flex; }
+.slide img { max-width: 400px; border-radius: 10px; flex: 1; box-shadow: 0 4px 12px rgba(0,0,0,0.15); transition: transform 0.3s ease; }
+.slide img:hover { transform: scale(1.03); }
+.slide .text { flex: 1; min-width: 250px; }
+.slide h3 { color: #27ae60; margin-bottom: 0.5rem; }
+.slide p { margin-bottom: 1rem; }
+button { padding: 0.6rem 1.2rem; margin: 0.5rem 0.5rem 0 0; border: none; background: #27ae60; color: white; font-size: 1rem; border-radius: 5px; cursor: pointer; transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease; }
+button:hover { background: #2ecc71; transform: scale(1.05); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.feedback { margin-top: 1rem; font-weight: bold; }
+.progress { text-align: center; margin-top: 1rem; font-weight: bold; color: #4a4a4a; }
+@media(max-width:768px){ .slide { flex-direction: column; text-align: center; } .slide img { max-width: 100%; } }
+@media(max-width:480px){ header h1 { font-size: 1.5rem; } .progress { font-size: 0.9rem; } button { font-size: 0.9rem; padding: 0.5rem 1rem; } }
+</style>
+</head>
+<body>
+
+<header>
+<h1>Climate Change Quiz</h1>
+<nav>
+<ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="input.html">CO₂ Calculator</a></li>
+<li><a href="info.html">Information</a></li>
+<li><a href="sdg.html">SDG Impact</a></li>
+<li><a href="contact.html">Meet the Team</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="quiz-container">
+
+<!-- Question slides (1 to 20) -->
+<div class="slide">
+<img src="q1.jpg" alt="Question 1">
+<div class="text">
+<h3>Question</h3>
+<p>Which gas contributes most to climate change?</p>
+<button data-correct="true">CO₂</button>
+<button data-correct="false">Oxygen</button>
+<button data-correct="false">Nitrogen</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q2.png" alt="Question 2">
+<div class="text">
+<h3>Question</h3>
+<p>What is one major source of greenhouse gases?</p>
+<button data-correct="true">Burning fossil fuels</button>
+<button data-correct="false">Planting trees</button>
+<button data-correct="false">Using solar panels</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q3.jpg" alt="Question 3">
+<div class="text">
+<h3>Question</h3>
+<p>Which of the following helps reduce climate change?</p>
+<button data-correct="true">Using public transport</button>
+<button data-correct="false">Driving alone daily</button>
+<button data-correct="false">Cutting forests</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q4.png" alt="Question 4">
+<div class="text">
+<h3>Question</h3>
+<p>Which energy source is renewable?</p>
+<button data-correct="true">Solar Power</button>
+<button data-correct="false">Coal Power</button>
+<button data-correct="false">Gas Power</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q5.jpg" alt="Question 5">
+<div class="text">
+<h3>Question</h3>
+<p>What is the effect of deforestation?</p>
+<button data-correct="true">Increases CO₂ in atmosphere</button>
+<button data-correct="false">Reduces CO₂ levels</button>
+<button data-correct="false">Produces oxygen</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q6.png" alt="Question 6">
+<div class="text">
+<h3>Question</h3>
+<p>Which human activity contributes to climate change?</p>
+<button data-correct="true">Industrial pollution</button>
+<button data-correct="false">Tree planting</button>
+<button data-correct="false">Wind energy use</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q7.webp" alt="Question 7">
+<div class="text">
+<h3>Question</h3>
+<p>Which of these is an effect of climate change?</p>
+<button data-correct="true">Rising sea levels</button>
+<button data-correct="false">Stable weather</button>
+<button data-correct="false">More snow globally</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q8.jpg" alt="Question 8">
+<div class="text">
+<h3>Question</h3>
+<p>What is an effect of global warming on wildlife?</p>
+<button data-correct="true">Loss of habitat</button>
+<button data-correct="false">More habitats</button>
+<button data-correct="false">Increased biodiversity</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q9.jpg" alt="Question 9">
+<div class="text">
+<h3>Question</h3>
+<p>Which action reduces personal carbon footprint?</p>
+<button data-correct="true">Walking or biking</button>
+<button data-correct="false">Using single-use plastics</button>
+<button data-correct="false">Driving alone daily</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<div class="slide">
+<img src="q10.jpg" alt="Question 10">
+<div class="text">
+<h3>Question</h3>
+<p>Which gas is NOT a greenhouse gas?</p>
+<button data-correct="true">Oxygen</button>
+<button data-correct="false">Methane</button>
+<button data-correct="false">CO₂</button>
+<div class="feedback"></div>
+</div>
+</div>
+
+<!-- Questions 11 to 20 (similar structure, images and correct answer included) -->
+<div class="slide"><img src="q11.jpg" alt="Question 11"><div class="text"><h3>Question</h3><p>Planting trees helps climate by:</p><button data-correct="true">Absorbing CO₂</button><button data-correct="false">Producing CO₂</button><button data-correct="false">Increasing pollution</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q12.png" alt="Question 12"><div class="text"><h3>Question</h3><p>Which energy source emits the most CO₂?</p><button data-correct="true">Coal</button><button data-correct="false">Wind</button><button data-correct="false">Solar</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q13.jpg" alt="Question 13"><div class="text"><h3>Question</h3><p>Which practice reduces climate impact?</p><button data-correct="true">Using energy-efficient appliances</button><button data-correct="false">Leaving lights on</button><button data-correct="false">Using plastic bags</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q14.png" alt="Question 14"><div class="text"><h3>Question</h3><p>Which human activity increases methane?</p><button data-correct="true">Livestock farming</button><button data-correct="false">Solar energy</button><button data-correct="false">Wind energy</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q15.png" alt="Question 15"><div class="text"><h3>Question</h3><p>Global warming leads to:</p><button data-correct="true">Melting glaciers</button><button data-correct="false">Colder winters</button><button data-correct="false">Stable sea levels</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q16.avif" alt="Question 16"><div class="text"><h3>Question</h3><p>Reducing meat consumption helps climate by:</p><button data-correct="true">Lowering methane emissions</button><button data-correct="false">Increasing CO₂</button><button data-correct="false">Deforestation</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q17.png" alt="Question 17"><div class="text"><h3>Question</h3><p>Which transport is most eco-friendly?</p><button data-correct="true">Biking</button><button data-correct="false">Driving alone</button><button data-correct="false">Flying</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q18.jpg" alt="Question 18"><div class="text"><h3>Question</h3><p>Which practice saves energy at home?</p><button data-correct="true">Turning off unused appliances</button><button data-correct="false">Leaving TV on standby</button><button data-correct="false">Overheating rooms</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q19.png" alt="Question 19"><div class="text"><h3>Question</h3><p>Which is a renewable energy source?</p><button data-correct="true">Wind Power</button><button data-correct="false">Coal Power</button><button data-correct="false">Gas Power</button><div class="feedback"></div></div></div>
+
+<div class="slide"><img src="q20.jpg" alt="Question 20"><div class="text"><h3>Question</h3><p>Which of these is a personal action to fight climate change?</p><button data-correct="true">Using reusable bags</button><button data-correct="false">Using plastic bottles</button><button data-correct="false">Leaving lights on</button><div class="feedback"></div></div></div>
+
+<div class="progress">Question 1 of 20</div>
+</section>
+
+<script>
+let currentSlide = 0;
+let score = 0;
+
+function shuffleArray(array){
+    for(let i = array.length - 1; i > 0; i--){
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+function shuffleAnswers(slide){
+    const buttons = Array.from(slide.querySelectorAll('button'));
+    const feedback = slide.querySelector('.feedback');
+    const parent = feedback.parentElement;
+    shuffleArray(buttons); // shuffle buttons including the correct answer
+    buttons.forEach(btn => {
+        btn.onclick = () => checkAnswer(btn, btn.dataset.correct === "true");
+        parent.insertBefore(btn, feedback);
+    });
+}
+
+function shuffleSlides(){
+    const container = document.querySelector('.quiz-container');
+    const slides = Array.from(container.querySelectorAll('.slide'));
+    shuffleArray(slides);
+    slides.forEach(slide => {
+        slide.classList.remove('active');
+        shuffleAnswers(slide);
+        container.insertBefore(slide, container.querySelector('.progress'));
+    });
+    slides[0].classList.add('active');
+}
+
+function showSlide(index){
+    const slides = document.querySelectorAll('.slide');
+    slides.forEach(slide => slide.classList.remove('active'));
+    slides[index].classList.add('active');
+    shuffleAnswers(slides[index]); // reshuffle buttons each time the slide is shown
+    document.querySelector('.progress').innerText = `Question ${index + 1} of ${slides.length}`;
+}
+
+function checkAnswer(btn, correct){
+    const feedback = btn.parentElement.querySelector('.feedback');
+    if(correct){
+        feedback.innerText = "Correct! ✅";
+        feedback.style.color = "#27ae60";
+        score++;
+    } else {
+        feedback.innerText = "Oops! ❌ Try the next one.";
+        feedback.style.color = "red";
+    }
+    setTimeout(()=>{
+        currentSlide++;
+        const slides = document.querySelectorAll('.slide');
+        if(currentSlide >= slides.length){
+            alert(`Quiz completed! 🎉 Your score: ${score} out of ${slides.length}`);
+            currentSlide = 0;
+            score = 0;
+            shuffleSlides();
+        }
+        showSlide(currentSlide);
+    }, 1500);
+}
+
+shuffleSlides();
+</script>
+
+<footer>
+<p style="text-align:center; margin-top:2rem;">&copy; 2025 Climate Change BSIT 3C</p>
+</footer>
+
+</body>
+</html>
